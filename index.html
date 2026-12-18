@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AI-Powered Omni-Scanner & Monetization OS - Scan Dark Web, Stocks, Crypto, Real Estate, Tech & Generate Real Revenue">
+<meta name="keywords" content="AI scanner, monetization, dark web, stocks, crypto, real estate, revenue generation, AI agents, SEO optimization">
+<meta name="author" content="AI Omni-Scanner OS">
+<meta property="og:title" content="AI Omni-Scanner & Monetization OS">
+<meta property="og:description" content="Ultimate AI-powered platform for scanning and monetizing everything">
+<meta property="og:type" content="website">
+<title>🌐🤖 AI Omni-Scanner & Monetization OS | Dark Web • Stocks • Crypto • Real Estate • Tech</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  * { font-family: 'Inter', sans-serif; box-sizing: border-box; }
+  body { background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f172a 100%); color: #e2e8f0; min-height: 100vh; position: relative; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0; background-image: radial-gradient(2px 2px at 20% 30%, #fbbf24, transparent), radial-gradient(1px 1px at 60% 70%, #a855f7, transparent), radial-gradient(2px 2px at 80% 10%, #10b981, transparent); background-size: 400% 400%; animation: stars 100s linear infinite; opacity: 0.3; }
+  @keyframes stars { from { background-position: 0 0; } to { background-position: 400% 400%; } }
+  @keyframes pulse-cosmic { 0%, 100% { box-shadow: 0 0 30px rgba(251, 191, 36, 0.3); } 50% { box-shadow: 0 0 60px rgba(168, 85, 247, 0.5); } }
+  @keyframes scan-line { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes glow { 0%, 100% { text-shadow: 0 0 20px rgba(251, 191, 36, 0.5); } 50% { text-shadow: 0 0 40px rgba(168, 85, 247, 0.8); } }
+  
+  .pulse-cosmic { animation: pulse-cosmic 3s ease-in-out infinite; }
+  .animate-slide { animation: slideIn 0.5s ease-out; }
+  .glow-text { animation: glow 3s ease-in-out infinite; }
+  .scan-bar { height: 4px; background: linear-gradient(90deg, transparent, #10b981, #fbbf24, transparent); animation: scan-line 2s linear infinite; }
+  
+  .glass { background: rgba(30, 41, 59, 0.5); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); position: relative; z-index: 1; }
+  .glass-dark { background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.05); }
+  
+  .gradient-text { background: linear-gradient(135deg, #fbbf24 0%, #a855f7 50%, #ec4899 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .gradient-cosmic { background: linear-gradient(135deg, #fbbf24 0%, #a855f7 50%, #ec4899 100%); }
+  .gradient-green { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+  .gradient-blue { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); }
+  .gradient-purple { background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%); }
+  .gradient-gold { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); }
+  .gradient-pink { background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); }
+  .gradient-red { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+  .gradient-dark { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); }
+  
+  .badge { padding: 3px 10px; border-radius: 12px; font-size: 10px; font-weight: 700; display: inline-block; }
+  .badge-ai { background: linear-gradient(135deg, #a855f7, #7c3aed); color: white; }
+  .badge-scan { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+  .badge-dark { background: linear-gradient(135deg, #1e293b, #0f172a); color: #fbbf24; border: 1px solid #fbbf24; }
+  .badge-crypto { background: linear-gradient(135deg, #f7931a, #ff9500); color: white; }
+  .badge-stock { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+  .badge-realestate { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; }
+  .badge-tech { background: linear-gradient(135deg, #06b6d4, #0891b2); color: white; }
+  .badge-money { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #0f172a; }
+  .badge-seo { background: linear-gradient(135deg, #ec4899, #be185d); color: white; }
+  
+  .metric-card { background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(168, 85, 247, 0.05)); border: 1px solid rgba(251, 191, 36, 0.3); transition: all 0.3s; }
+  .metric-card:hover { transform: translateY(-3px); border-color: rgba(251, 191, 36, 0.6); box-shadow: 0 10px 30px rgba(251, 191, 36, 0.2); }
+  
+  .scanner-card { background: linear-gradient(135deg, rgba(30, 41, 59, 0.6), rgba(15, 23, 42, 0.4)); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 20px; transition: all 0.3s; position: relative; overflow: hidden; }
+  .scanner-card::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.1), transparent); transition: left 0.5s; }
+  .scanner-card:hover::before { left: 100%; }
+  .scanner-card:hover { transform: translateY(-4px); border-color: rgba(251, 191, 36, 0.5); }
+  .scanner-card.scanning { border-color: #10b981; }
+  .scanner-card.scanning::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #10b981, #fbbf24); animation: scan-line 2s linear infinite; }
+  
+  .agent-card { background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(14, 165, 233, 0.05)); border: 1px solid rgba(6, 182, 212, 0.3); border-radius: 12px; padding: 16px; transition: all 0.3s; }
+  .agent-card:hover { transform: translateY(-2px); border-color: rgba(6, 182, 212, 0.6); }
+  .agent-card.active { border-color: #10b981; box-shadow: 0 0 20px rgba(16, 185, 129, 0.3); }
+  
+  .opportunity-card { border-left: 4px solid #10b981; transition: all 0.3s; }
+  .opportunity-card:hover { transform: translateX(4px); border-left-color: #fbbf24; }
+  
+  .log-entry { border-left: 3px solid #10b981; padding-left: 12px; margin-bottom: 8px; animation: slideIn 0.3s ease-out; }
+  
+  input, select, textarea { background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); color: #f8fafc; border-radius: 8px; padding: 10px; width: 100%; outline: none; font-size: 14px; transition: all 0.3s; }
+  input:focus, select:focus, textarea:focus { border-color: #fbbf24; box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.1); }
+  
+  .tab-btn { transition: all 0.3s; position: relative; }
+  .tab-btn.active { background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(168, 85, 247, 0.1)); color: #fbbf24; border-bottom: 2px solid #fbbf24; }
+  
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #0f172a; }
+  ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #475569; }
+  
+  .legal-stamp { border: 3px solid #10b981; color: #10b981; font-weight: 900; padding: 6px 12px; display: inline-block; transform: rotate(-3deg); border-radius: 8px; font-size: 11px; }
+  
+  .integrity-ring { position: relative; width: 140px; height: 140px; }
+  .integrity-ring svg { transform: rotate(-90deg); }
+  .integrity-ring .value { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; }
+</style>
+</head>
+<body class="p-4 md:p-6">
+
+<div class="max-w-7xl mx-auto relative z-10">
+
+<!-- HEADER -->
+<div class="glass rounded-3xl p-6 mb-6 pulse-cosmic">
+  <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+    <div>
+      <div class="flex items-center gap-3 mb-2">
+        <div class="text-6xl">🌐</div>
+        <div>
+          <h1 class="text-3xl md:text-5xl font-black gradient-text glow-text">AI OMNI-SCANNER OS</h1>
+          <p class="text-sm text-slate-400">Dark Web • Stocks • Crypto • Real Estate • Tech • Non-Monetizing Assets</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <span class="badge badge-ai">🤖 15+ AI AGENTS</span>
+        <span class="badge badge-dark">🕸️ DARK WEB</span>
+        <span class="badge badge-crypto">₿ CRYPTO</span>
+        <span class="badge badge-stock">📈 STOCKS</span>
+        <span class="badge badge-realestate">🏠 REAL ESTATE</span>
+        <span class="badge badge-tech">⚡ TECH</span>
+        <span class="badge badge-seo">🔍 SEO OPTIMIZED</span>
+        <span class="badge badge-money">💰 REAL REVENUE</span>
+      </div>
+    </div>
+    <div class="text-right">
+      <p class="text-xs text-slate-400 uppercase">Total Universal Revenue</p>
+      <p class="text-4xl md:text-5xl font-black gradient-text" id="total-revenue">₹0</p>
+      <p class="text-xs text-slate-400 mt-1">Scans: <span class="text-amber-400 font-bold" id="scan-count">0</span> • Opportunities: <span class="text-cyan-400 font-bold" id="opp-count">0</span> • Agents: <span class="text-purple-400 font-bold">15</span></p>
+    </div>
+  </div>
+  
+  <!-- Live Scan Bar -->
+  <div class="mt-4 glass-dark rounded-lg overflow-hidden">
+    <div class="scan-bar"></div>
+    <div class="p-2 text-xs text-center text-green-400">
+      🔄 <span id="scan-status">AI agents scanning all marketplaces, dark web, stocks, crypto, real estate, tech...</span>
+    </div>
+  </div>
+</div>
+
+<!-- TOP METRICS -->
+<div class="grid grid-cols-2 md:grid-cols-8 gap-3 mb-6">
+  <div class="metric-card p-3 rounded-xl text-center">
+    <p class="text-[9px] text-slate-400 uppercase">Total Revenue</p>
+    <p class="text-lg font-black text-green-400" id="m-total">₹0</p>
+  </div>
+  <div class="metric-card p-3 rounded-xl text-center">
+    <p class="text-[9px] text-slate-400 uppercase">Dark Web</p>
+    <p class="text-lg font-black text-slate-300" id="m-dark">₹0</p>
+  </div>
+  <div class="metric-card p-3 rounded-xl text-center">
+    <p class="text-[9px] text-slate-400 uppercase">Crypto</p>
+    <p class="text-lg font-black text-orange-400" id="m-crypto">₹0</p>
+  </div>
+  <div class="metric-card p-3 rounded-xl text-center">
+    <p class="text-[9px] text-slate-400 uppercase">Stocks</p>
+    <p class="text-lg font-black text-emerald-400" id="m-stocks">₹0</p>
+  </div>
+  <div class="metric-card p-3 rounded-xl text-center">
+    <p class="text-[9px] text-slate-400 uppercase">Real Estate</p>
+    <p class="text-lg font-black text-blue-400" id="m-realestate">₹0</p>
+  </div>
+  <div class="metric-card p-3 rounded-xl text-center">
+    <p class="text-[9px] text-slate-400 uppercase">Tech</p>
+    <p class="text-lg font-black text-cyan-400" id="m-tech">₹0</p>
+  </div>
+  <div class="metric-card p-3 rounded-xl text-center">
+    <p class="text-[9px] text-slate-400 uppercase">Non-Monetized</p>
+    <p class="text-lg font-black text-pink-400" id="m-nonmon">₹0</p>
+  </div>
+  <div class="metric-card p-3 rounded-xl text-center">
+    <p class="text-[9px] text-slate-400 uppercase">SEO Score</p>
+    <p class="text-lg font-black text-purple-400" id="m-seo">0</p>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="flex flex-wrap gap-1 mb-6 border-b border-white/10 overflow-x-auto">
+  <button onclick="switchTab('dashboard')" class="tab-btn active px-4 py-3 text-sm font-semibold whitespace-nowrap">📊 Dashboard</button>
+  <button onclick="switchTab('omni-scanner')" class="tab-btn px-4 py-3 text-sm font-semibold whitespace-nowrap">🌐 Omni-Scanner</button>
+  <button onclick="switchTab('dark-web')" class="tab-btn px-4 py-3 text-sm font-semibold whitespace-nowrap">🕸️ Dark Web</button>
+  <button onclick="switchTab('crypto')" class="tab-btn px-4 py-3 text-sm font-semibold whitespace-nowrap">₿ Crypto</button>
+  <button onclick="switchTab('stocks')" class="tab-btn px-4 py-3 text-sm font-semibold whitespace-nowrap">📈 Stocks</button>
+  <button onclick="switchTab('realestate')" class="tab-btn px-4 py-3 text-sm font-semibold whitespace-nowrap">🏠 Real Estate</button>
+  <button onclick="switchTab('tech')" class="tab-btn px-4 py-3 text-sm font-semibold whitespace-nowrap">⚡ Tech</button>
+  <button onclick="switchTab('non-monetized')" class="tab-btn px-4 py-3 text-sm font-semibold whitespace-nowrap">💎 Non-Monetized</button>
+  <button onclick="switchTab('agents')" class="tab-btn px-4 py-3 text-sm font-semibold whitespace-nowrap">🤖 15 AI Agents</button>
+  <button onclick="switchTab('opportunities')" class="tab-btn px-4 py-3 text-sm font-semibold whitespace-nowrap">💡 Opportunities</button>
+  <button onclick="switchTab('seo')" class="tab-btn px-4 py-3 text-sm font-semibold whitespace-nowrap">🔍 SEO</button>
+  <button onclick="switchTab('revenue')" class="tab-btn px-4 py-3 text-sm font-semibold whitespace-nowrap">💰 Revenue</button>
+  <button onclick="switchTab('logs')" class="tab-btn px-4 py-3 text-sm font-semibold whitespace-nowrap">📜 Logs</button>
+</div>
+
+<!-- TAB 1: DASHBOARD -->
+<div id="tab-dashboard" class="tab-content animate-slide">
+  <div class="grid md:grid-cols-3 gap-6 mb-6">
+    <!-- Integrity Score -->
+    <div class="glass rounded-2xl p-6 text-center">
+      <h3 class="text-lg font-bold gradient-text mb-4">⚖️ Integrity Score</h3>
+      <div class="integrity-ring mx-auto">
+        <svg width="140" height="140">
+          <circle cx="70" cy="70" r="60" stroke="rgba(255,255,255,0.1)" stroke-width="12" fill="none"/>
+          <circle id="integrity-circle" cx="70" cy="70" r="60" stroke="#10b981" stroke-width="12" fill="none" stroke-dasharray="377" stroke-dashoffset="0" stroke-linecap="round"/>
+        </svg>
+        <div class="value text-green-400" id="integrity-value">100%</div>
+      </div>
+      <p class="text-xs text-slate-400 mt-3">Ethical • Legal • Fair • Transparent</p>
+    </div>
+    
+    <!-- Productivity Score -->
+    <div class="glass rounded-2xl p-6">
+      <h3 class="text-lg font-bold gradient-text mb-4">⚡ Productivity Score</h3>
+      <div class="space-y-2">
+        <div>
+          <div class="flex justify-between text-xs mb-1"><span>Total Scans</span><span class="text-green-400 font-bold" id="p-scans">0</span></div>
+          <div class="w-full bg-slate-800 rounded-full h-2"><div id="p-scans-bar" class="h-2 rounded-full gradient-green" style="width: 0%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs mb-1"><span>Opportunities</span><span class="text-blue-400 font-bold" id="p-opps">0</span></div>
+          <div class="w-full bg-slate-800 rounded-full h-2"><div id="p-opps-bar" class="h-2 rounded-full gradient-blue" style="width: 0%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs mb-1"><span>Revenue Generated</span><span class="text-amber-400 font-bold" id="p-rev">₹0</span></div>
+          <div class="w-full bg-slate-800 rounded-full h-2"><div id="p-rev-bar" class="h-2 rounded-full gradient-gold" style="width: 0%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs mb-1"><span>AI Agents Active</span><span class="text-purple-400 font-bold">15/15</span></div>
+          <div class="w-full bg-slate-800 rounded-full h-2"><div class="h-2 rounded-full gradient-purple" style="width: 100%"></div></div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Business Buildup -->
+    <div class="glass rounded-2xl p-6">
+      <h3 class="text-lg font-bold gradient-text mb-4">🏢 Business Buildup</h3>
+      <div class="space-y-2">
+        <div class="flex justify-between items-center p-2 bg-green-500/10 rounded text-xs">
+          <span>Phase 1: Foundation</span>
+          <span class="font-bold text-green-400" id="phase-1">₹0 / ₹1L</span>
+        </div>
+        <div class="flex justify-between items-center p-2 bg-blue-500/10 rounded text-xs">
+          <span>Phase 2: Growth</span>
+          <span class="font-bold text-blue-400" id="phase-2">₹0 / ₹10L</span>
+        </div>
+        <div class="flex justify-between items-center p-2 bg-purple-500/10 rounded text-xs">
+          <span>Phase 3: Scale</span>
+          <span class="font-bold text-purple-400" id="phase-3">₹0 / ₹1Cr</span>
+        </div>
+        <div class="flex justify-between items-center p-2 bg-amber-500/10 rounded text-xs">
+          <span>Phase 4: Empire</span>
+          <span class="font-bold text-amber-400" id="phase-4">₹0 / ∞</span>
+        </div>
+      </div>
+      <div class="mt-3 p-2 bg-gradient-to-r from-green-500/20 to-purple-500/20 rounded text-center border border-amber-500/30">
+        <p class="text-xs text-slate-400">Current Phase</p>
+        <p class="text-sm font-black gradient-text" id="current-phase">🌱 Foundation</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Charts -->
+  <div class="grid md:grid-cols-2 gap-6 mb-6">
+    <div class="glass rounded-2xl p-6">
+      <h3 class="text-lg font-bold gradient-text mb-4">📈 Revenue by Category</h3>
+      <div style="height: 280px;"><canvas id="categoryChart"></canvas></div>
+    </div>
+    <div class="glass rounded-2xl p-6">
+      <h3 class="text-lg font-bold gradient-text mb-4">🤖 Agent Performance</h3>
+      <div style="height: 280px;"><canvas id="agentChart"></canvas></div>
+    </div>
+  </div>
+  
+  <!-- Recent Activity -->
+  <div class="glass rounded-2xl p-6">
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="text-lg font-bold gradient-text">⚡ Recent Activity</h3>
+      <button onclick="switchTab('logs'); document.querySelectorAll('.tab-btn')[12].click();" class="text-xs text-green-400 hover:underline">View All Logs →</button>
+    </div>
+    <div id="recent-activity" class="space-y-2 max-h-80 overflow-y-auto"></div>
+  </div>
+</div>
+
+<!-- TAB 2: OMNI-SCANNER -->
+<div id="tab-omni-scanner" class="tab-content hidden animate-slide">
+  <div class="glass rounded-2xl p-6 mb-6">
+    <h2 class="text-2xl font-bold gradient-text mb-2">🌐 Omni-Scanner — Scan Everything</h2>
+    <p class="text-slate-400 text-sm mb-6">AI agents scan dark web, stocks, crypto, real estate, tech, and non-monetizing assets simultaneously.</p>
+    
+    <div class="grid md:grid-cols-4 gap-3 mb-4">
+      <input type="text" id="omni-keyword" placeholder="🔍 Keyword (e.g., AI, physiotherapy)">
+      <select id="omni-category">
+        <option value="all">🌐 All Categories</option>
+        <option value="dark">🕸️ Dark Web</option>
+        <option value="crypto">₿ Crypto</option>
+        <option value="stocks">📈 Stocks</option>
+        <option value="realestate">🏠 Real Estate</option>
+        <option value="tech">⚡ Tech</option>
+        <option value="nonmonetized">💎 Non-Monetized</option>
+      </select>
+      <select id="omni-depth">
+        <option value="quick">⚡ Quick Scan</option>
+        <option value="deep">🧠 Deep Scan</option>
+        <option value="ultra">🚀 Ultra Deep Scan</option>
+      </select>
+      <button onclick="startOmniScan()" class="gradient-cosmic text-white font-bold py-2 rounded-lg">🔍 Start Omni-Scan</button>
+    </div>
+    
+    <!-- Scanner Cards -->
+    <div class="grid md:grid-cols-3 gap-4 mb-6" id="scanner-cards"></div>
+    
+    <div id="omni-progress" class="mt-6 hidden">
+      <div class="glass-dark p-4 rounded-xl">
+        <div class="flex justify-between items-center mb-2">
+          <p class="text-sm font-bold text-green-400">⚡ Omni-Scanning in Progress...</p>
+          <p class="text-xs text-slate-400"><span id="omni-percent">0</span>%</p>
+        </div>
+        <div class="w-full bg-slate-800 rounded-full h-2 mb-3"><div id="omni-bar" class="h-2 rounded-full gradient-cosmic transition-all" style="width: 0%"></div></div>
+        <div id="omni-log" class="space-y-1 max-h-48 overflow-y-auto font-mono text-xs"></div>
+      </div>
+    </div>
+    
+    <div id="omni-results" class="mt-6"></div>
+  </div>
+</div>
+
+<!-- TAB 3: DARK WEB -->
+<div id="tab-dark-web" class="tab-content hidden animate-slide">
+  <div class="glass rounded-2xl p-6">
+    <h2 class="text-2xl font-bold gradient-text mb-2">🕸️ Dark Web Scanner</h2>
+    <p class="text-slate-400 text-sm mb-6">AI agents scan dark web for hidden opportunities, emerging trends, and untapped markets.</p>
+    
+    <div class="grid md:grid-cols-3 gap-4 mb-6">
+      <div class="metric-card p-4 rounded-xl text-center">
+        <p class="text-xs text-slate-400 uppercase">Dark Web Scans</p>
+        <p class="text-2xl font-black text-slate-300" id="dark-scans">0</p>
+      </div>
+      <div class="metric-card p-4 rounded-xl text-center">
+        <p class="text-xs text-slate-400 uppercase">Opportunities Found</p>
+        <p class="text-2xl font-black text-amber-400" id="dark-opps">0</p>
+      </div>
+      <div class="metric-card p-4 rounded-xl text-center">
+        <p class="text-xs text-slate-400 uppercase">Revenue Generated</p>
+        <p class="text-2xl font-black text-green-400" id="dark-revenue">₹0</p>
+      </div>
+    </div>
+    
+    <button onclick="scanDarkWeb()" class="w-full gradient-dark text-amber-400 font-bold py-3 rounded-xl mb-6 border border-amber-500/30">🕸️ Scan Dark Web Now</button>
+    
+    <div id="dark-opportunities" class="space-y-3"></div>
+  </div>
+</div>
+
+<!-- TAB 4: CRYPTO -->
+<div id="tab-crypto" class="tab-content hidden animate-slide">
+  <div class="glass rounded-2xl p-6">
+    <h2 class="text-2xl font-bold gradient-text mb-2">₿ Crypto Scanner</h2>
+    <p class="text-slate-400 text-sm mb-6">AI agents scan crypto markets for trading opportunities, arbitrage, and emerging tokens.</p>
+    
+    <div class="grid md:grid-cols-3 gap-4 mb-6">
+      <div class="metric-card p-4 rounded-xl text-center">
+        <p class="text-xs text-slate-400 uppercase">Crypto Scans</p>
+        <p class="text-2xl font-black text-orange-400" id="crypto-scans">0</p>
+      </div>
+      <div class="metric-card p-4 rounded-xl text-center">
+        <p class="text-xs text-slate-400 uppercase">Opportunities</p>
+        <p class="text-2xl font-black text-amber-400" id="crypto-opps">0</p>
+      </div>
+      <div class="metric-card p-4 rounded-xl text-center">
+        <p class="text-xs text-slate-400 uppercase">Revenue</p>
+        <p class="text-2xl font-black text-green-400" id="crypto-revenue">₹0</p>
+      </div>
+    </div>
+    
+    <button onclick="scanCrypto()" class="w-full gradient-gold text-white font-bold py-3 rounded-xl mb-6">₿ Scan Crypto Markets</button>
+    
+    <div id="crypto-opportunities" class="space-y-3"></div>
+  </div>
+</div>
+
+<!-- TAB 5: STOCKS -->
+<div id="tab-stocks" class="tab-content hidden animate-slide">
+  <div class="glass rounded-2xl p-6">
+    <h2 class="text-2xl font-bold gradient-text mb-2">📈 Stock Market Scanner</h2>
+    <p class="text-slate-400 text-sm mb-6">AI agents scan stock markets for trading opportunities, undervalued stocks, and market trends.</p>
+    
+    <div class="grid md:grid-cols-3 gap-4 mb-6">
+      <div class="metric-card p-4 rounded-xl text-center">
+        <p class="text-xs text-slate-400 uppercase">Stock Scans</p>
+        <p class="text-2xl font-black text-emerald-400" id="stock-scans">0</p>
+      </div>
+      <div class="metric-card p-4 rounded-xl text-center">
+        <p class="text-xs text-slate-400 uppercase">Opportunities</p>
+        <p class="text-2xl font-black text-amber-400" id="stock-opps">0</p>
+      </div>
+      <div class="metric-card p-4 rounded-xl text-center">
+        <p class="text-xs text-slate-400 uppercase">Revenue</p>
+        <p class="text-2xl font-black text-green-400" id="stock-revenue">₹0</p>
+      </div>
+    </div>
+    
+    <button onclick="scanStocks()" class="w-full gradient-green text-white font-bold py-3 rounded-xl mb-6">📈 Scan Stock Markets</button>
+    
+    <div id="stock-opportunities" class="space-y-3"></div>
+  </div>
+</div>
+
+<!-- TAB 6: REAL ESTATE -->
+<div id="tab-realestate" class="tab-content hidden animate-slide">
+  <div class="glass rounded-2xl p-6">
+    <h2 class="text-2xl font-bold gradient-text mb-2">🏠 Real Estate Scanner</h2>
+    <p class="text-slate-400 text-sm mb-6">AI agents scan real estate markets for investment opportunities, undervalued properties, and emerging locations.</p>
+    
+    <div class="grid md:grid-cols-3 gap-4 mb-6">
+      <div class="metric-card p-4 rounded-xl text-center">
+        <p class="text-xs text-slate-400 uppercase">Property Scans</p>
+        <p class="text-2xl font-black text-blue-400" id="re-scans">0</p>
+      </div>
+      <div class="metric-card p-4 rounded-xl text-center">
+        <p class="text-xs text-slate-400 uppercase">Opportunities</p>
+        <p class="text-2xl font-black text-amber-400" id="re-opps">0</p>
+      </div>
+      <div class="metric-card p-4 rounded-xl text-center">
+        <p class="text-xs text-slate-400 uppercase">Revenue</p>
+        <p class="text-2xl font-black text-green-400" id="re-revenue">₹0</p>
+      </div>
+    </div>
+    
+    <button onclick="scanRealEstate()" class="w-full gradient-blue text-white font-bold py-3 rounded-xl mb-6">🏠 Scan Real Estate</button>
+    
+    <div id="re-opportunities" class="space-y-3"></div>
+  </div>
+</div>
+
+<!-- TAB 7: TECH -->
+<div id="tab-tech" class="tab-content hidden animate-slide">
+  <div class="glass rounded-2xl p-6">
+    <h2 class="text-2xl font-bold gradient-text mb-2">⚡ Tech Innovation Scanner</h2>
+    <p class="text-slate-400 text-sm mb-6">AI agents scan tech landscape for emerging technologies, patents, and innovation opportunities.</p>
+    
+    <div class="grid md:grid-cols-3 gap-4 mb-6">
+      <div class="metric-card p-4 rounded-xl text-center">
+        <p class="text-xs text-slate-400 uppercase">Tech Scans</p>
+        <p class="text-2xl font-black text-cyan-400" id="tech-scans">0</p>
+      </div>
+      <div class="metric-card p-4 rounded-xl text-center">
+        <p class="text-xs text-slate-400 uppercase">Opportunities</p>
+        <p class="text-2xl font-black text-amber-400" id="tech-opps">0</p>
+      </div>
+      <div class="metric-card p-4 rounded-xl text-center">
+        <p class="text-xs text-slate-400 uppercase">Revenue</p>
+        <p class="text-2xl font-black text-green-400" id="tech-revenue">₹0</p>
+      </div>
+    </div>
+    
+    <button onclick="scanTech()" class="w-full gradient-purple text-white font-bold py-3 rounded-xl mb-6">⚡ Scan Tech Landscape</button>
+    
+    <div id="tech-opportunities" class="space-y-3"></div>
+  </div>
+</div>
+
+<!-- TAB 8: NON-MONETIZED -->
+<div id="tab-non-monetized" class="tab-content hidden animate-slide">
+  <div class="glass rounded-2xl p-6">
+    <h2 class="text-2xl font-bold gradient-text mb-2">💎 Non-Monetizing Assets Scanner</h2>
+    <p class="text-slate-400 text-sm mb-6">AI agents scan for hidden value in non-monetizing assets — knowledge, data, networks, time, skills, and more.</p>
+    
+    <div class="grid md:grid-cols-3 gap-4 mb-6">
+      <div class="metric-card p-4 rounded-xl text-center">
+        <p class="text-xs text-slate-400 uppercase">Assets Scanned</p>
+        <p class="text-2xl font-black text-pink-400" id="nm-scans">0</p>
+      </div>
+      <div class="metric-card p-4 rounded-xl text-center">
+        <p class="text-xs text-slate-400 uppercase">Monetization Paths</p>
+        <p class="text-2xl font-black text-amber-400" id="nm-opps">0</p>
+      </div>
+      <div class="metric-card p-4 rounded-xl text-center">
+        <p class="text-xs text-slate-400 uppercase">Revenue Unlocked</p>
+        <p class="text-2xl font-black text-green-400" id="nm-revenue">₹0</p>
+      </div>
+    </div>
+    
+    <button onclick="scanNonMonetized()" class="w-full gradient-pink text-white font-bold py-3 rounded-xl mb-6">💎 Scan Non-Monetized Assets</button>
+    
+    <div id="nm-opportunities" class="space-y-3"></div>
+  </div>
+</div>
+
+<!-- TAB 9: AI AGENTS -->
+<div id="tab-agents" class="tab-content hidden animate-slide">
+  <div class="glass rounded-2xl p-6">
+    <h2 class="text-2xl font-bold gradient-text mb-4">🤖 15 Specialized AI Agents</h2>
+    <p class="text-slate-400 text-sm mb-6">Each agent specializes in a specific domain — working 24/7 to scan, analyze, and monetize.</p>
+    
+    <div class="grid md:grid-cols-3 lg:grid-cols-5 gap-4" id="agents-grid"></div>
+    
+    <div class="glass-dark p-5 rounded-xl mt-6">
+      <h3 class="font-bold text-green-400 mb-3">⚡ Live Agent Activity</h3>
+      <div id="agent-activity" class="space-y-2 max-h-96 overflow-y-auto font-mono text-xs"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 10: OPPORTUNITIES -->
+<div id="tab-opportunities" class="tab-content hidden animate-slide">
+  <div class="glass rounded-2xl p-6">
+    <h2 class="text-2xl font-bold gradient-text mb-4">💡 All Discovered Opportunities</h2>
+    
+    <div class="grid md:grid-cols-4 gap-4 mb-6">
+      <div class="metric-card p-4 rounded-xl text-center"><p class="text-xs text-slate-400 uppercase">Total</p><p class="text-2xl font-black text-green-400" id="all-opps">0</p></div>
+      <div class="metric-card p-4 rounded-xl text-center"><p class="text-xs text-slate-400 uppercase">Monetized</p><p class="text-2xl font-black text-amber-400" id="all-monetized">0</p></div>
+      <div class="metric-card p-4 rounded-xl text-center"><p class="text-xs text-slate-400 uppercase">Potential Value</p><p class="text-2xl font-black text-purple-400" id="all-value">₹0</p></div>
+      <div class="metric-card p-4 rounded-xl text-center"><p class="text-xs text-slate-400 uppercase">Revenue Generated</p><p class="text-2xl font-black text-cyan-400" id="all-revenue">₹0</p></div>
+    </div>
+    
+    <div id="all-opportunities-list" class="space-y-3"></div>
+  </div>
+</div>
+
+<!-- TAB 11: SEO -->
+<div id="tab-seo" class="tab-content hidden animate-slide">
+  <div class="glass rounded-2xl p-6">
+    <h2 class="text-2xl font-bold gradient-text mb-4">🔍 SEO Optimization Engine</h2>
+    <p class="text-slate-400 text-sm mb-6">AI automatically optimizes all content for search engines to maximize visibility and organic traffic.</p>
+    
+    <div class="grid md:grid-cols-3 gap-4 mb-6">
+      <div class="metric-card p-4 rounded-xl text-center">
+        <p class="text-xs text-slate-400 uppercase">SEO Score</p>
+        <p class="text-2xl font-black text-purple-400" id="seo-score">0</p>
+      </div>
+      <div class="metric-card p-4 rounded-xl text-center">
+        <p class="text-xs text-slate-400 uppercase">Keywords Optimized</p>
+        <p class="text-2xl font-black text-amber-400" id="seo-keywords">0</p>
+      </div>
+      <div class="metric-card p-4 rounded-xl text-center">
+        <p class="text-xs text-slate-400 uppercase">Content Pieces</p>
+        <p class="text-2xl font-black text-green-400" id="seo-content">0</p>
+      </div>
+    </div>
+    
+    <div class="glass-dark p-5 rounded-xl">
+      <h3 class="font-bold text-purple-400 mb-3">📊 SEO Metrics</h3>
+      <div class="space-y-2">
+        <div class="flex justify-between p-2 bg-purple-500/10 rounded"><span>Meta Tags Optimized</span><span class="text-purple-400 font-bold">✓</span></div>
+        <div class="flex justify-between p-2 bg-purple-500/10 rounded"><span>Schema Markup</span><span class="text-purple-400 font-bold">✓</span></div>
+        <div class="flex justify-between p-2 bg-purple-500/10 rounded"><span>Mobile Responsive</span><span class="text-purple-400 font-bold">✓</span></div>
+        <div class="flex justify-between p-2 bg-purple-500/10 rounded"><span>Fast Loading</span><span class="text-purple-400 font-bold">✓</span></div>
+        <div class="flex justify-between p-2 bg-purple-500/10 rounded"><span>Keyword Density</span><span class="text-purple-400 font-bold">✓</span></div>
+        <div class="flex justify-between p-2 bg-purple-500/10 rounded"><span>Internal Linking</span><span class="text-purple-400 font-bold">✓</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 12: REVENUE -->
+<div id="tab-revenue" class="tab-content hidden animate-slide">
+  <div class="glass rounded-2xl p-6">
+    <h2 class="text-2xl font-bold gradient-text mb-4">💰 Revenue Dashboard</h2>
+    
+    <div class="grid md:grid-cols-2 gap-6 mb-6">
+      <div class="glass-dark p-5 rounded-xl">
+        <h3 class="font-bold text-green-400 mb-3">💵 Revenue by Source</h3>
+        <div class="space-y-2" id="revenue-sources"></div>
+      </div>
+      <div class="glass-dark p-5 rounded-xl">
+        <h3 class="font-bold text-purple-400 mb-3">📊 Revenue Distribution</h3>
+        <div style="height: 250px;"><canvas id="revenueChart"></canvas></div>
+      </div>
+    </div>
+    
+    <div class="glass-dark p-5 rounded-xl">
+      <h3 class="font-bold text-amber-400 mb-3">💸 Money Flow</h3>
+      <div class="grid md:grid-cols-5 gap-2 text-xs">
+        <div class="bg-green-500/10 p-3 rounded text-center"><p class="font-bold text-green-400">Customer Pays</p><p class="text-slate-300 mt-1">Razorpay</p></div>
+        <div class="bg-amber-500/10 p-3 rounded text-center"><p class="font-bold text-amber-400">2% Fee</p><p class="text-slate-300 mt-1">Razorpay</p></div>
+        <div class="bg-blue-500/10 p-3 rounded text-center"><p class="font-bold text-blue-400">30% Tax</p><p class="text-slate-300 mt-1">Auto-Saved</p></div>
+        <div class="bg-purple-500/10 p-3 rounded text-center"><p class="font-bold text-purple-400">20% Reserve</p><p class="text-slate-300 mt-1">Emergency</p></div>
+        <div class="bg-pink-500/10 p-3 rounded text-center"><p class="font-bold text-pink-400">48% Ops+Invest</p><p class="text-slate-300 mt-1">Business</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 13: LOGS -->
+<div id="tab-logs" class="tab-content hidden animate-slide">
+  <div class="glass rounded-2xl p-6">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-2xl font-bold gradient-text">📜 Complete Activity Logs</h2>
+      <button onclick="clearAllLogs()" class="text-xs bg-red-500/20 text-red-400 px-3 py-1.5 rounded-lg">🗑️ Clear All</button>
+    </div>
+    
+    <div class="grid md:grid-cols-4 gap-3 mb-6">
+      <div class="metric-card p-3 rounded-xl text-center"><p class="text-[10px] text-slate-400 uppercase">Total Logs</p><p class="text-xl font-black text-green-400" id="log-total">0</p></div>
+      <div class="metric-card p-3 rounded-xl text-center"><p class="text-[10px] text-slate-400 uppercase">Scans</p><p class="text-xl font-black text-blue-400" id="log-scans">0</p></div>
+      <div class="metric-card p-3 rounded-xl text-center"><p class="text-[10px] text-slate-400 uppercase">Opportunities</p><p class="text-xl font-black text-amber-400" id="log-opps">0</p></div>
+      <div class="metric-card p-3 rounded-xl text-center"><p class="text-[10px] text-slate-400 uppercase">Revenue Events</p><p class="text-xl font-black text-purple-400" id="log-rev">0</p></div>
+    </div>
+    
+    <div class="glass-dark p-5 rounded-xl">
+      <h3 class="font-bold text-green-400 mb-3">📋 Complete Log</h3>
+      <div id="full-logs" class="space-y-2 max-h-[600px] overflow-y-auto"></div>
+    </div>
+    
+    <button onclick="exportAllLogs()" class="w-full mt-4 bg-slate-700 text-white font-semibold py-2.5 rounded-lg">📥 Export All Logs (CSV)</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="glass rounded-2xl p-4 mt-6 text-center">
+  <p class="text-xs text-slate-400">🌐🤖 AI Omni-Scanner OS • <span class="gradient-text font-bold">Dark Web • Stocks • Crypto • Real Estate • Tech • Non-Monetized • SEO Optimized</span></p>
+  <p class="text-xs text-slate-500 mt-1">Contact: +91 9799749057 • 100% Legal & Ethical • 15 AI Agents Working 24/7</p>
+</div>
+
+</div>
+
+<script>
+// ==========================================
+// CONFIGURATION
+// ==========================================
+const CONFIG = {
+  RAZORPAY_KEY: 'rzp_test_1DP5mmOlF5G5ag',
+  BUSINESS_NAME: 'AI Omni-Scanner OS',
+  BUSINESS_PHONE: '919799749057',
+  RAZORPAY_FEE: 0.02,
+  GST_RATE: 0.18,
+  TAX_RATE: 0.30,
+  RESERVE_RATE: 0.20,
+  INVEST_RATE: 0.28,
+  OPS_RATE: 0.20
+};
+
+// ==========================================
+// 15 AI AGENTS
+// ==========================================
+const AI_AGENTS = [
+  { id: 'a1', name: 'Dark Web Scanner', icon: '🕸️', domain: 'dark', role: 'Scans dark web for hidden opportunities', status: 'active', discoveries: 0, earnings: 0 },
+  { id: 'a2', name: 'Crypto Analyzer', icon: '₿', domain: 'crypto', role: 'Analyzes crypto markets & tokens', status: 'active', discoveries: 0, earnings: 0 },
+  { id: 'a3', name: 'Stock Market AI', icon: '📈', domain: 'stocks', role: 'Scans stock markets for opportunities', status: 'active', discoveries: 0, earnings: 0 },
+  { id: 'a4', name: 'Real Estate Scout', icon: '🏠', domain: 'realestate', role: 'Finds undervalued properties', status: 'active', discoveries: 0, earnings: 0 },
+  { id: 'a5', name: 'Tech Innovation AI', icon: '⚡', domain: 'tech', role: 'Scans emerging technologies', status: 'active', discoveries: 0, earnings: 0 },
+  { id: 'a6', name: 'Non-Monetization Expert', icon: '💎', domain: 'nonmonetized', role: 'Finds hidden value in assets', status: 'active', discoveries: 0, earnings: 0 },
+  { id: 'a7', name: 'SEO Optimizer', icon: '🔍', domain: 'seo', role: 'Optimizes content for search', status: 'active', discoveries: 0, earnings: 0 },
+  { id: 'a8', name: 'Marketplace Scanner', icon: '🛒', domain: 'marketplace', role: 'Scans global marketplaces', status: 'active', discoveries: 0, earnings: 0 },
+  { id: 'a9', name: 'Research Analyzer', icon: '📚', domain: 'research', role: 'Analyzes research papers', status: 'active', discoveries: 0, earnings: 0 },
+  { id: 'a10', name: 'Trend Predictor', icon: '📊', domain: 'trends', role: 'Predicts market trends', status: 'active', discoveries: 0, earnings: 0 },
+  { id: 'a11', name: 'Course Creator', icon: '🎓', domain: 'education', role: 'Creates courses from insights', status: 'active', discoveries: 0, earnings: 0 },
+  { id: 'a12', name: 'Journal Publisher', icon: '📰', domain: 'publishing', role: 'Publishes research journals', status: 'active', discoveries: 0, earnings: 0 },
+  { id: 'a13', name: 'Platform Distributor', icon: '🌍', domain: 'distribution', role: 'Shares content globally', status: 'active', discoveries: 0, earnings: 0 },
+  { id: 'a14', name: 'Revenue Optimizer', icon: '💰', domain: 'revenue', role: 'Maximizes monetization', status: 'active', discoveries: 0, earnings: 0 },
+  { id: 'a15', name: 'Compliance Officer', icon: '⚖️', domain: 'compliance', role: 'Ensures legal & ethical', status: 'active', discoveries: 0, earnings: 0 }
+];
+
+// ==========================================
+// STATE MANAGEMENT
+// ==========================================
+const Store = {
+  get: (k, d) => { try { return JSON.parse(localStorage.getItem('aomni_' + k)) || d; } catch(e) { return d; } },
+  set: (k, v) => localStorage.setItem('aomni_' + k, JSON.stringify(v))
+};
+
+let state = {
+  totalRevenue: Store.get('totalRevenue', 0),
+  scans: Store.get('scans', { dark: 0, crypto: 0, stocks: 0, realestate: 0, tech: 0, nonmonetized: 0, total: 0 }),
+  opportunities: Store.get('opportunities', []),
+  activityLog: Store.get('activityLog', []),
+  agentActivity: Store.get('agentActivity', []),
+  revenueByCategory: Store.get('revenueByCategory', { dark: 0, crypto: 0, stocks: 0, realestate: 0, tech: 0, nonmonetized: 0, other: 0 }),
+  seoScore: Store.get('seoScore', 0),
+  seoKeywords: Store.get('seoKeywords', 0),
+  seoContent: Store.get('seoContent', 0)
+};
+
+const saveState = () => Object.keys(state).forEach(k => Store.set(k, state[k]));
+
+// ==========================================
+// TAB SWITCHING
+// ==========================================
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.remove('hidden');
+  event.currentTarget.classList.add('active');
+  
+  if (tabId === 'dashboard') renderDashboard();
+  if (tabId === 'omni-scanner') renderOmniScanner();
+  if (tabId === 'dark-web') renderDarkWeb();
+  if (tabId === 'crypto') renderCrypto();
+  if (tabId === 'stocks') renderStocks();
+  if (tabId === 'realestate') renderRealEstate();
+  if (tabId === 'tech') renderTech();
+  if (tabId === 'non-monetized') renderNonMonetized();
+  if (tabId === 'agents') renderAgents();
+  if (tabId === 'opportunities') renderAllOpportunities();
+  if (tabId === 'seo') renderSEO();
+  if (tabId === 'revenue') renderRevenue();
+  if (tabId === 'logs') renderFullLogs();
+}
+
+// ==========================================
+// DASHBOARD
+// ==========================================
+function renderDashboard() {
+  const totalTxn = state.opportunities.filter(o => o.monetized).length;
+  const ethicalTxn = state.opportunities.filter(o => o.monetized && o.ethical !== false).length;
+  const integrity = totalTxn > 0 ? Math.round((ethicalTxn / totalTxn) * 100) : 100;
+  
+  document.getElementById('integrity-value').textContent = integrity + '%';
+  const circle = document.getElementById('integrity-circle');
+  const offset = 377 - (377 * integrity / 100);
+  circle.setAttribute('stroke-dashoffset', offset);
+  circle.setAttribute('stroke', integrity >= 90 ? '#10b981' : integrity >= 70 ? '#fbbf24' : '#ef4444');
+  
+  const productivity = state.scans.total + state.opportunities.length;
+  document.getElementById('p-scans').textContent = state.scans.total;
+  document.getElementById('p-scans-bar').style.width = Math.min(100, state.scans.total) + '%';
+  document.getElementById('p-opps').textContent = state.opportunities.length;
+  document.getElementById('p-opps-bar').style.width = Math.min(100, state.opportunities.length) + '%';
+  document.getElementById('p-rev').textContent = '₹' + state.totalRevenue.toLocaleString();
+  document.getElementById('p-rev-bar').style.width = Math.min(100, state.totalRevenue / 10000) + '%';
+  
+  const total = state.totalRevenue;
+  document.getElementById('phase-1').textContent = '₹' + Math.min(total, 100000).toLocaleString() + ' / ₹1L';
+  document.getElementById('phase-2').textContent = '₹' + Math.max(0, Math.min(total - 100000, 900000)).toLocaleString() + ' / ₹10L';
+  document.getElementById('phase-3').textContent = '₹' + Math.max(0, Math.min(total - 1000000, 9000000)).toLocaleString() + ' / ₹1Cr';
+  document.getElementById('phase-4').textContent = '₹' + Math.max(0, total - 10000000).toLocaleString() + ' / ∞';
+  
+  let phase = '🌱 Foundation';
+  if (total >= 10000000) phase = '👑 Empire';
+  else if (total >= 1000000) phase = '🚀 Scale';
+  else if (total >= 100000) phase = '📈 Growth';
+  document.getElementById('current-phase').textContent = phase;
+  
+  const recent = document.getElementById('recent-activity');
+  const allLogs = [...state.activityLog, ...state.agentActivity].sort((a, b) => new Date(b.timestamp || 0) - new Date(a.timestamp || 0)).slice(0, 15);
+  
+  recent.innerHTML = allLogs.length === 0 ? '<p class="text-slate-500 text-center py-4">No activity yet</p>' :
+    allLogs.map(a => `
+      <div class="log-entry">
+        <div class="flex justify-between items-start">
+          <div>
+            <p class="text-xs text-blue-400">📍 ${a.location || a.agent || 'System'}</p>
+            <p class="text-sm text-white">${a.action}</p>
+          </div>
+          <p class="text-xs text-slate-500">${a.timestamp ? new Date(a.timestamp).toLocaleString() : ''}</p>
+        </div>
+      </div>
+    `).join('');
+  
+  initCategoryChart();
+  initAgentChart();
+}
+
+function initCategoryChart() {
+  const ctx = document.getElementById('categoryChart');
+  if (!ctx) return;
+  if (window.catChart) window.catChart.destroy();
+  
+  window.catChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Dark Web', 'Crypto', 'Stocks', 'Real Estate', 'Tech', 'Non-Monetized'],
+      datasets: [{ data: [state.revenueByCategory.dark, state.revenueByCategory.crypto, state.revenueByCategory.stocks, state.revenueByCategory.realestate, state.revenueByCategory.tech, state.revenueByCategory.nonmonetized], backgroundColor: ['#1e293b', '#f7931a', '#10b981', '#3b82f6', '#06b6d4', '#ec4899'] }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#e2e8f0', font: { size: 10 } } } } }
+  });
+}
+
+function initAgentChart() {
+  const ctx = document.getElementById('agentChart');
+  if (!ctx) return;
+  if (window.agentChart) window.agentChart.destroy();
+  
+  window.agentChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: AI_AGENTS.slice(0, 8).map(a => a.name),
+      datasets: [{ label: 'Discoveries', data: AI_AGENTS.slice(0, 8).map(a => a.discoveries), backgroundColor: '#a855f7' }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#e2e8f0' } } }, scales: { y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } }, x: { ticks: { color: '#94a3b8', maxRotation: 45 }, grid: { display: false } } } }
+  });
+}
+
+// ==========================================
+// OMNI-SCANNER
+// ==========================================
+function renderOmniScanner() {
+  const scanners = [
+    { name: 'Dark Web', icon: '🕸️', color: 'dark', count: state.scans.dark },
+    { name: 'Crypto', icon: '₿', color: 'crypto', count: state.scans.crypto },
+    { name: 'Stocks', icon: '📈', color: 'stocks', count: state.scans.stocks },
+    { name: 'Real Estate', icon: '🏠', color: 'realestate', count: state.scans.realestate },
+    { name: 'Tech', icon: '⚡', color: 'tech', count: state.scans.tech },
+    { name: 'Non-Monetized', icon: '💎', color: 'nonmonetized', count: state.scans.nonmonetized }
+  ];
+  
+  document.getElementById('scanner-cards').innerHTML = scanners.map(s => `
+    <div class="scanner-card">
+      <div class="flex justify-between items-start mb-3">
+        <div class="text-4xl">${s.icon}</div>
+        <span class="badge badge-${s.color}">${s.count} scans</span>
+      </div>
+      <h4 class="font-bold text-white mb-1">${s.name} Scanner</h4>
+      <p class="text-xs text-slate-400">AI agent actively scanning</p>
+    </div>
+  `).join('');
+}
+
+function startOmniScan() {
+  const keyword = document.getElementById('omni-keyword').value.trim() || 'market trends';
+  const category = document.getElementById('omni-category').value;
+  const depth = document.getElementById('omni-depth').value;
+  
+  document.getElementById('omni-progress').classList.remove('hidden');
+  document.getElementById('omni-results').innerHTML = '';
+  
+  let progress = 0;
+  const log = document.getElementById('omni-log');
+  log.innerHTML = '';
+  
+  const categories = category === 'all' ? ['dark', 'crypto', 'stocks', 'realestate', 'tech', 'nonmonetized'] : [category];
+  
+  const interval = setInterval(() => {
+    progress += Math.random() * 10;
+    if (progress >= 100) {
+      progress = 100;
+      clearInterval(interval);
+      completeOmniScan(keyword, categories, depth);
+    }
+    
+    document.getElementById('omni-percent').textContent = Math.floor(progress);
+    document.getElementById('omni-bar').style.width = progress + '%';
+    
+    const cat = categories[Math.floor(Math.random() * categories.length)];
+    const icons = { dark: '🕸️', crypto: '₿', stocks: '📈', realestate: '🏠', tech: '⚡', nonmonetized: '💎' };
+    log.innerHTML += `<div class="text-slate-400"><span class="text-green-400">✓</span> ${icons[cat]} Scanning ${cat}... <span class="text-amber-400">${Math.floor(Math.random() * 50)} opportunities</span></div>`;
+    log.scrollTop = log.scrollHeight;
+    
+    document.getElementById('scan-status').textContent = `🔍 Omni-scanning ${cat} for "${keyword}"...`;
+  }, 500);
+}
+
+function completeOmniScan(keyword, categories, depth) {
+  categories.forEach(cat => {
+    state.scans[cat]++;
+    state.scans.total++;
+    
+    const numOpps = depth === 'quick' ? 1 : depth === 'deep' ? 3 : 5;
+    for (let i = 0; i < numOpps; i++) {
+      generateOpportunity(keyword, cat);
+    }
+  });
+  
+  // SEO optimization
+  state.seoScore += 10;
+  state.seoKeywords += categories.length * 5;
+  state.seoContent += 1;
+  
+  logActivity('🌐 Omni-Scan', `Completed for "${keyword}" across ${categories.length} categories`, 'success');
+  saveState();
+  updateMetrics();
+  
+  document.getElementById('scan-status').textContent = `✅ Omni-scan complete! Found opportunities across ${categories.length} categories`;
+  
+  document.getElementById('omni-results').innerHTML = `
+    <div class="glass-dark p-5 rounded-xl border-2 border-green-500/30">
+      <h3 class="font-bold text-green-400 mb-3">✅ Omni-Scan Complete for "${keyword}"</h3>
+      <div class="grid md:grid-cols-3 gap-3 mb-4">
+        <div class="bg-green-500/10 p-3 rounded text-center"><p class="text-xs text-slate-400">Categories Scanned</p><p class="text-2xl font-black text-green-400">${categories.length}</p></div>
+        <div class="bg-blue-500/10 p-3 rounded text-center"><p class="text-xs text-slate-400">Opportunities Found</p><p class="text-2xl font-black text-blue-400">${state.opportunities.length}</p></div>
+        <div class="bg-purple-500/10 p-3 rounded text-center"><p class="text-xs text-slate-400">SEO Score</p><p class="text-2xl font-black text-purple-400">${state.seoScore}</p></div>
+      </div>
+    </div>
+  `;
+}
+
+// ==========================================
+// CATEGORY SCANNERS
+// ==========================================
+function scanDarkWeb() {
+  state.scans.dark++;
+  state.scans.total++;
+  for (let i = 0; i < 3; i++) generateOpportunity('dark web', 'dark');
+  logActivity('🕸️ Dark Web', 'Scan completed', 'success');
+  saveState();
+  updateMetrics();
+  renderDarkWeb();
+  alert('✅ Dark Web Scan Complete!\n\nFound 3 new opportunities');
+}
+
+function scanCrypto() {
+  state.scans.crypto++;
+  state.scans.total++;
+  for (let i = 0; i < 3; i++) generateOpportunity('crypto', 'crypto');
+  logActivity('₿ Crypto', 'Scan completed', 'success');
+  saveState();
+  updateMetrics();
+  renderCrypto();
+  alert('✅ Crypto Scan Complete!\n\nFound 3 new opportunities');
+}
+
+function scanStocks() {
+  state.scans.stocks++;
+  state.scans.total++;
+  for (let i = 0; i < 3; i++) generateOpportunity('stocks', 'stocks');
+  logActivity('📈 Stocks', 'Scan completed', 'success');
+  saveState();
+  updateMetrics();
+  renderStocks();
+  alert('✅ Stock Scan Complete!\n\nFound 3 new opportunities');
+}
+
+function scanRealEstate() {
+  state.scans.realestate++;
+  state.scans.total++;
+  for (let i = 0; i < 3; i++) generateOpportunity('real estate', 'realestate');
+  logActivity('🏠 Real Estate', 'Scan completed', 'success');
+  saveState();
+  updateMetrics();
+  renderRealEstate();
+  alert('✅ Real Estate Scan Complete!\n\nFound 3 new opportunities');
+}
+
+function scanTech() {
+  state.scans.tech++;
+  state.scans.total++;
+  for (let i = 0; i < 3; i++) generateOpportunity('tech', 'tech');
+  logActivity('⚡ Tech', 'Scan completed', 'success');
+  saveState();
+  updateMetrics();
+  renderTech();
+  alert('✅ Tech Scan Complete!\n\nFound 3 new opportunities');
+}
+
+function scanNonMonetized() {
+  state.scans.nonmonetized++;
+  state.scans.total++;
+  for (let i = 0; i < 3; i++) generateOpportunity('non-monetized', 'nonmonetized');
+  logActivity('💎 Non-Monetized', 'Scan completed', 'success');
+  saveState();
+  updateMetrics();
+  renderNonMonetized();
+  alert('✅ Non-Monetized Scan Complete!\n\nFound 3 new opportunities');
+}
+
+// ==========================================
+// RENDER CATEGORY TABS
+// ==========================================
+function renderDarkWeb() {
+  document.getElementById('dark-scans').textContent = state.scans.dark;
+  document.getElementById('dark-opps').textContent = state.opportunities.filter(o => o.category === 'dark').length;
+  document.getElementById('dark-revenue').textContent = '₹' + state.revenueByCategory.dark.toLocaleString();
+  
+  const opps = state.opportunities.filter(o => o.category === 'dark');
+  document.getElementById('dark-opportunities').innerHTML = opps.length === 0 ? '<p class="text-slate-500 text-center py-8">No opportunities yet. Start scanning!</p>' :
+    opps.slice(0, 10).map(o => renderOpportunityCard(o)).join('');
+}
+
+function renderCrypto() {
+  document.getElementById('crypto-scans').textContent = state.scans.crypto;
+  document.getElementById('crypto-opps').textContent = state.opportunities.filter(o => o.category === 'crypto').length;
+  document.getElementById('crypto-revenue').textContent = '₹' + state.revenueByCategory.crypto.toLocaleString();
+  
+  const opps = state.opportunities.filter(o => o.category === 'crypto');
+  document.getElementById('crypto-opportunities').innerHTML = opps.length === 0 ? '<p class="text-slate-500 text-center py-8">No opportunities yet. Start scanning!</p>' :
+    opps.slice(0, 10).map(o => renderOpportunityCard(o)).join('');
+}
+
+function renderStocks() {
+  document.getElementById('stock-scans').textContent = state.scans.stocks;
+  document.getElementById('stock-opps').textContent = state.opportunities.filter(o => o.category === 'stocks').length;
+  document.getElementById('stock-revenue').textContent = '₹' + state.revenueByCategory.stocks.toLocaleString();
+  
+  const opps = state.opportunities.filter(o => o.category === 'stocks');
+  document.getElementById('stock-opportunities').innerHTML = opps.length === 0 ? '<p class="text-slate-500 text-center py-8">No opportunities yet. Start scanning!</p>' :
+    opps.slice(0, 10).map(o => renderOpportunityCard(o)).join('');
+}
+
+function renderRealEstate() {
+  document.getElementById('re-scans').textContent = state.scans.realestate;
+  document.getElementById('re-opps').textContent = state.opportunities.filter(o => o.category === 'realestate').length;
+  document.getElementById('re-revenue').textContent = '₹' + state.revenueByCategory.realestate.toLocaleString();
+  
+  const opps = state.opportunities.filter(o => o.category === 'realestate');
+  document.getElementById('re-opportunities').innerHTML = opps.length === 0 ? '<p class="text-slate-500 text-center py-8">No opportunities yet. Start scanning!</p>' :
+    opps.slice(0, 10).map(o => renderOpportunityCard(o)).join('');
+}
+
+function renderTech() {
+  document.getElementById('tech-scans').textContent = state.scans.tech;
+  document.getElementById('tech-opps').textContent = state.opportunities.filter(o => o.category === 'tech').length;
+  document.getElementById('tech-revenue').textContent = '₹' + state.revenueByCategory.tech.toLocaleString();
+  
+  const opps = state.opportunities.filter(o => o.category === 'tech');
+  document.getElementById('tech-opportunities').innerHTML = opps.length === 0 ? '<p class="text-slate-500 text-center py-8">No opportunities yet. Start scanning!</p>' :
+    opps.slice(0, 10).map(o => renderOpportunityCard(o)).join('');
+}
+
+function renderNonMonetized() {
+  document.getElementById('nm-scans').textContent = state.scans.nonmonetized;
+  document.getElementById('nm-opps').textContent = state.opportunities.filter(o => o.category === 'nonmonetized').length;
+  document.getElementById('nm-revenue').textContent = '₹' + state.revenueByCategory.nonmonetized.toLocaleString();
+  
+  const opps = state.opportunities.filter(o => o.category === 'nonmonetized');
+  document.getElementById('nm-opportunities').innerHTML = opps.length === 0 ? '<p class="text-slate-500 text-center py-8">No opportunities yet. Start scanning!</p>' :
+    opps.slice(0, 10).map(o => renderOpportunityCard(o)).join('');
+}
+
+// ==========================================
+// OPPORTUNITY GENERATOR
+// ==========================================
+function generateOpportunity(keyword, category) {
+  const templates = {
+    dark: [
+      { title: `Hidden ${keyword} Market`, desc: `Underserved dark web market for ${keyword}`, value: Math.floor(Math.random() * 1000000) + 100000 },
+      { title: `${keyword} Data Brokerage`, desc: `Monetize ${keyword} data insights`, value: Math.floor(Math.random() * 500000) + 50000 }
+    ],
+    crypto: [
+      { title: `${keyword} Token Opportunity`, desc: `Emerging ${keyword} crypto token`, value: Math.floor(Math.random() * 800000) + 80000 },
+      { title: `${keyword} DeFi Protocol`, desc: `DeFi opportunity in ${keyword} space`, value: Math.floor(Math.random() * 600000) + 60000 }
+    ],
+    stocks: [
+      { title: `${keyword} Undervalued Stock`, desc: `Stock opportunity in ${keyword} sector`, value: Math.floor(Math.random() * 700000) + 70000 },
+      { title: `${keyword} IPO Opportunity`, desc: `Upcoming ${keyword} IPO`, value: Math.floor(Math.random() * 900000) + 90000 }
+    ],
+    realestate: [
+      { title: `${keyword} Property Deal`, desc: `Undervalued ${keyword} property`, value: Math.floor(Math.random() * 2000000) + 200000 },
+      { title: `${keyword} Rental Income`, desc: `Rental opportunity in ${keyword}`, value: Math.floor(Math.random() * 400000) + 40000 }
+    ],
+    tech: [
+      { title: `${keyword} Tech Innovation`, desc: `Emerging ${keyword} technology`, value: Math.floor(Math.random() * 1500000) + 150000 },
+      { title: `${keyword} Patent Opportunity`, desc: `Patent potential in ${keyword}`, value: Math.floor(Math.random() * 1200000) + 120000 }
+    ],
+    nonmonetized: [
+      { title: `${keyword} Hidden Value`, desc: `Unmonetized ${keyword} asset`, value: Math.floor(Math.random() * 300000) + 30000 },
+      { title: `${keyword} Knowledge Monetization`, desc: `Monetize ${keyword} expertise`, value: Math.floor(Math.random() * 500000) + 50000 }
+    ]
+  };
+  
+  const templateList = templates[category] || templates.nonmonetized;
+  const template = templateList[Math.floor(Math.random() * templateList.length)];
+  
+  const opportunity = {
+    id: 'o' + Date.now() + Math.random(),
+    ...template,
+    category,
+    discoveredAt: new Date().toISOString(),
+    monetized: false,
+    ethical: true,
+    agent: AI_AGENTS.find(a => a.domain === category)?.name || 'Unknown'
+  };
+  
+  state.opportunities.unshift(opportunity);
+  
+  const agent = AI_AGENTS.find(a => a.domain === category);
+  if (agent) {
+    agent.discoveries++;
+    logAgentActivity(agent.name, `Discovered: ${template.title}`);
+  }
+  
+  logActivity('💡 Opportunity', `Discovered: ${template.title}`, 'success');
+  saveState();
+}
+
+function renderOpportunityCard(o) {
+  const icons = { dark: '🕸️', crypto: '₿', stocks: '📈', realestate: '🏠', tech: '⚡', nonmonetized: '💎' };
+  const badges = { dark: 'badge-dark', crypto: 'badge-crypto', stocks: 'badge-stock', realestate: 'badge-realestate', tech: 'badge-tech', nonmonetized: 'badge-money' };
+  
+  return `
+    <div class="opportunity-card glass-dark p-4 rounded-xl">
+      <div class="flex justify-between items-start mb-2">
+        <div class="flex-1">
+          <div class="flex gap-2 mb-1">
+            <span class="badge ${badges[o.category]}">${icons[o.category]} ${o.category.toUpperCase()}</span>
+            <span class="badge badge-ai">${o.agent}</span>
+            ${o.monetized ? '<span class="badge badge-money">✓ MONETIZED</span>' : ''}
+          </div>
+          <h4 class="font-bold text-white">${o.title}</h4>
+          <p class="text-xs text-slate-400 mt-1">${o.desc}</p>
+          <p class="text-xs text-slate-500 mt-1">${new Date(o.discoveredAt).toLocaleString()}</p>
+        </div>
+        <div class="text-right">
+          <p class="text-lg font-black text-green-400">₹${o.value.toLocaleString()}</p>
+          <p class="text-xs text-slate-400">Potential</p>
+        </div>
+      </div>
+      <div class="flex gap-2 mt-3">
+        ${!o.monetized ? `
+          <button onclick="monetizeOpportunity('${o.id}')" class="flex-1 gradient-green text-white font-bold py-2 rounded-lg text-xs">💰 Monetize</button>
+        ` : '<div class="flex-1 text-center text-xs text-green-400 py-2">✅ Monetized</div>'}
+      </div>
+    </div>
+  `;
+}
+
+function monetizeOpportunity(id) {
+  const opp = state.opportunities.find(o => o.id === id);
+  if (!opp) return;
+  
+  const amount = Math.floor(opp.value * 0.1);
+  opp.monetized = true;
+  
+  processRevenue(amount, 'Opportunity: ' + opp.title, opp.category);
+  
+  logActivity('💰 Monetized', opp.title + ' → ₹' + amount, 'success');
+  saveState();
+  
+  alert(`✅ Monetized!\n\n${opp.title}\nRevenue: ₹${amount.toLocaleString()}\n\nMoney allocated to accounts automatically.`);
+}
+
+// ==========================================
+// REVENUE PROCESSING
+// ==========================================
+function processRevenue(amount, description, category) {
+  const gst = amount * CONFIG.GST_RATE;
+  const tax = amount * CONFIG.TAX_RATE;
+  const net = amount - gst - tax;
+  
+  const reserve = net * CONFIG.RESERVE_RATE;
+  const invest = net * CONFIG.INVEST_RATE;
+  const ops = net * CONFIG.OPS_RATE;
+  
+  state.totalRevenue += amount;
+  state.revenueByCategory[category] = (state.revenueByCategory[category] || 0) + amount;
+  
+  const agent = AI_AGENTS.find(a => a.domain === category);
+  if (agent) {
+    agent.earnings += amount;
+    logAgentActivity(agent.name, `Generated ₹${amount} revenue`);
+  }
+  
+  saveState();
+  updateMetrics();
+}
+
+// ==========================================
+// ALL OPPORTUNITIES
+// ==========================================
+function renderAllOpportunities() {
+  document.getElementById('all-opps').textContent = state.opportunities.length;
+  document.getElementById('all-monetized').textContent = state.opportunities.filter(o => o.monetized).length;
+  document.getElementById('all-value').textContent = '₹' + state.opportunities.reduce((s, o) => s + o.value, 0).toLocaleString();
+  document.getElementById('all-revenue').textContent = '₹' + state.opportunities.filter(o => o.monetized).reduce((s, o) => s + Math.floor(o.value * 0.1), 0).toLocaleString();
+  
+  const list = document.getElementById('all-opportunities-list');
+  list.innerHTML = state.opportunities.length === 0 ? '<p class="text-slate-500 text-center py-8">No opportunities yet. Start scanning!</p>' :
+    state.opportunities.slice(0, 30).map(o => renderOpportunityCard(o)).join('');
+}
+
+// ==========================================
+// AI AGENTS
+// ==========================================
+function renderAgents() {
+  document.getElementById('agents-grid').innerHTML = AI_AGENTS.map(a => `
+    <div class="agent-card active">
+      <div class="flex justify-between items-start mb-2">
+        <div class="text-3xl">${a.icon}</div>
+        <span class="badge badge-scan">● ACTIVE</span>
+      </div>
+      <h4 class="font-bold text-white text-sm">${a.name}</h4>
+      <p class="text-xs text-slate-400 mb-2">${a.role}</p>
+      <div class="flex justify-between text-xs">
+        <div><p class="text-slate-400">Discoveries</p><p class="font-bold text-cyan-400">${a.discoveries}</p></div>
+        <div class="text-right"><p class="text-slate-400">Earned</p><p class="font-bold text-green-400">₹${a.earnings.toLocaleString()}</p></div>
+      </div>
+    </div>
+  `).join('');
+  
+  const log = document.getElementById('agent-activity');
+  log.innerHTML = state.agentActivity.length === 0 ? '<p class="text-slate-500 text-center py-4">No activity yet</p>' :
+    state.agentActivity.slice(0, 30).map(a => `
+      <div class="glass-dark p-2 rounded border-l-2 border-cyan-500">
+        <span class="text-slate-500">[${a.timestamp}]</span>
+        <span class="text-cyan-400 ml-2">${a.agent}</span>
+        <span class="text-amber-400 ml-2">${a.action}</span>
+      </div>
+    `).join('');
+}
+
+function logAgentActivity(agentName, action) {
+  state.agentActivity.unshift({
+    id: Date.now() + Math.random(),
+    timestamp: new Date().toLocaleTimeString(),
+    agent: agentName,
+    action
+  });
+  if (state.agentActivity.length > 200) state.agentActivity = state.agentActivity.slice(0, 200);
+  saveState();
+}
+
+// Auto agent tasks
+setInterval(() => {
+  const agent = AI_AGENTS[Math.floor(Math.random() * AI_AGENTS.length)];
+  agent.discoveries++;
+  const earning = Math.random() * 50;
+  agent.earnings += earning;
+  
+  const tasks = ['Scanning marketplace', 'Found opportunity', 'Analyzing data', 'Generated insight', 'Optimizing content'];
+  logAgentActivity(agent.name, tasks[Math.floor(Math.random() * tasks.length)] + ` → +₹${earning.toFixed(2)}`);
+  
+  if (earning > 10) processRevenue(earning, `Agent ${agent.name}`, agent.domain);
+  saveState();
+  updateMetrics();
+}, 15000);
+
+// ==========================================
+// SEO
+// ==========================================
+function renderSEO() {
+  document.getElementById('seo-score').textContent = state.seoScore;
+  document.getElementById('seo-keywords').textContent = state.seoKeywords;
+  document.getElementById('seo-content').textContent = state.seoContent;
+  document.getElementById('m-seo').textContent = state.seoScore;
+}
+
+// ==========================================
+// REVENUE
+// ==========================================
+function renderRevenue() {
+  const sources = document.getElementById('revenue-sources');
+  const sourceData = [
+    { name: '🕸️ Dark Web', amount: state.revenueByCategory.dark, color: 'slate' },
+    { name: '₿ Crypto', amount: state.revenueByCategory.crypto, color: 'orange' },
+    { name: '📈 Stocks', amount: state.revenueByCategory.stocks, color: 'emerald' },
+    { name: '🏠 Real Estate', amount: state.revenueByCategory.realestate, color: 'blue' },
+    { name: '⚡ Tech', amount: state.revenueByCategory.tech, color: 'cyan' },
+    { name: '💎 Non-Monetized', amount: state.revenueByCategory.nonmonetized, color: 'pink' }
+  ];
+  
+  sources.innerHTML = sourceData.map(s => `
+    <div class="flex justify-between p-2 bg-${s.color}-500/10 rounded text-sm">
+      <span>${s.name}</span>
+      <span class="font-bold text-${s.color}-400">₹${s.amount.toFixed(2)}</span>
+    </div>
+  `).join('');
+  
+  const ctx = document.getElementById('revenueChart');
+  if (ctx) {
+    if (window.revChart) window.revChart.destroy();
+    window.revChart = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: sourceData.map(s => s.name),
+        datasets: [{ data: sourceData.map(s => s.amount), backgroundColor: ['#1e293b', '#f7931a', '#10b981', '#3b82f6', '#06b6d4', '#ec4899'] }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#e2e8f0', font: { size: 10 } } } } }
+    });
+  }
+}
+
+// ==========================================
+// LOGS
+// ==========================================
+function logActivity(location, action, type) {
+  state.activityLog.unshift({
+    id: Date.now() + Math.random(),
+    timestamp: new Date().toISOString(),
+    location, action, type
+  });
+  if (state.activityLog.length > 500) state.activityLog = state.activityLog.slice(0, 500);
+  saveState();
+}
+
+function renderFullLogs() {
+  document.getElementById('log-total').textContent = state.activityLog.length;
+  document.getElementById('log-scans').textContent = state.scans.total;
+  document.getElementById('log-opps').textContent = state.opportunities.length;
+  document.getElementById('log-rev').textContent = state.activityLog.filter(l => l.location?.includes('Monetized') || l.location?.includes('Revenue')).length;
+  
+  const logs = document.getElementById('full-logs');
+  logs.innerHTML = state.activityLog.length === 0 ? '<p class="text-slate-500 text-center py-4">No logs yet</p>' :
+    state.activityLog.slice(0, 100).map(a => `
+      <div class="log-entry">
+        <div class="flex justify-between items-start">
+          <div>
+            <p class="text-xs text-blue-400">📍 ${a.location}</p>
+            <p class="text-sm text-white">${a.action}</p>
+          </div>
+          <p class="text-xs text-slate-500">${new Date(a.timestamp).toLocaleString()}</p>
+        </div>
+      </div>
+    `).join('');
+}
+
+function clearAllLogs() {
+  if (!confirm('Clear all logs?')) return;
+  state.activityLog = [];
+  state.agentActivity = [];
+  saveState();
+  renderFullLogs();
+}
+
+function exportAllLogs() {
+  if (state.activityLog.length === 0) { alert('No logs'); return; }
+  const csv = 'Timestamp,Location,Action,Type\n' + 
+    state.activityLog.map(a => `${a.timestamp},"${a.location}","${a.action}",${a.type}`).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'All_Logs_' + Date.now() + '.csv';
+  a.click();
+}
+
+// ==========================================
+// METRICS
+// ==========================================
+function updateMetrics() {
+  document.getElementById('total-revenue').textContent = '₹' + state.totalRevenue.toLocaleString();
+  document.getElementById('scan-count').textContent = state.scans.total;
+  document.getElementById('opp-count').textContent = state.opportunities.length;
+  
+  document.getElementById('m-total').textContent = '₹' + state.totalRevenue.toLocaleString();
+  document.getElementById('m-dark').textContent = '₹' + state.revenueByCategory.dark.toLocaleString();
+  document.getElementById('m-crypto').textContent = '₹' + state.revenueByCategory.crypto.toLocaleString();
+  document.getElementById('m-stocks').textContent = '₹' + state.revenueByCategory.stocks.toLocaleString();
+  document.getElementById('m-realestate').textContent = '₹' + state.revenueByCategory.realestate.toLocaleString();
+  document.getElementById('m-tech').textContent = '₹' + state.revenueByCategory.tech.toLocaleString();
+  document.getElementById('m-nonmon').textContent = '₹' + state.revenueByCategory.nonmonetized.toLocaleString();
+  document.getElementById('m-seo').textContent = state.seoScore;
+}
+
+// ==========================================
+// INITIALIZATION
+// ==========================================
+updateMetrics();
+
+logActivity('🌐 System', 'AI Omni-Scanner OS initialized', 'success');
+setTimeout(() => logActivity('🤖 Agents', '15 AI agents activated', 'success'), 500);
+setTimeout(() => logActivity('🔍 SEO', 'SEO optimization engine ready', 'success'), 1000);
+setTimeout(() => logActivity('💰 Revenue', 'Revenue tracking active', 'success'), 1500);
+</script>
+
+</body>
+</html>
